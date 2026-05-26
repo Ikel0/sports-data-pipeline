@@ -1,0 +1,63 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.env
+.venv
+*.egg-info/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Airflow
+airflow/logs/
+airflow/airflow.db
+airflow/webserver_config.py
+airflow/*.pid
+logs/
+*.log
+
+# Data
+*.parquet
+*.csv
+*.json
+data/raw/
+data/processed/
+*.db
+*.sqlite
+
+# Credentials
+*.pem
+*.key
+*.p8
+snowflake_private_key.p8
+secrets/
+credentials.json
+
+# Docker
+*.pid
+.dockerignore
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# OS
+Thumbs.db
+.DS_Store

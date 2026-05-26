@@ -1,0 +1,64 @@
+# Sports Data Pipeline Configuration
+
+api:
+  football:
+    base_url: "https://api.football-data.org/v4"
+    rate_limit: 10  # requests per minute
+    competitions:
+      - code: "PL"
+        name: "Premier League"
+      - code: "BL"
+        name: "Bundesliga"
+      - code: "SA"
+        name: "Serie A"
+      - code: "PD"
+        name: "La Liga"
+      - code: "FL1"
+        name: "Ligue 1"
+  
+  basketball:
+    base_url: "https://balldontlie.io/api/v1"
+    rate_limit: 30  # requests per minute
+
+aws:
+  s3:
+    bucket_raw: "sports-data-raw"
+    bucket_processed: "sports-data-processed"
+    bucket_models: "sports-models"
+    partition_format: "sport={sport}/year={year}/month={month}/day={day}/"
+
+snowflake:
+  warehouse: "SPORTS_WH"
+  database: "SPORTS_DB"
+  schema: "PUBLIC"
+  
+ml:
+  player_similarity:
+    n_clusters: 10
+    top_n: 5
+    features:
+      - points_per_game
+      - rebounds_per_game
+      - assists_per_game
+      - steals_per_game
+      - blocks_per_game
+      - field_goal_pct
+      - three_point_pct
+      - minutes_per_game
+  
+  content_recommender:
+    n_recommendations: 10
+    tfidf_max_features: 5000
+    decay_factor: 0.9
+
+airflow:
+  schedule_interval: "0 6 * * *"  # Daily at 6 AM
+  retries: 2
+  retry_delay_minutes: 5
+  
+dashboard:
+  streamlit:
+    theme: "dark"
+    port: 8501
+  powerbi:
+    embed_url: "https://app.powerbi.com/view?r=your_embed_id"
